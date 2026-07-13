@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 
+const ordersRoutes = require('./routes/orders.routes');
+
 const app = express();
 
 app.use(cors());
@@ -12,5 +14,7 @@ app.get('/api/health', (req, res) => {
     message: 'Inventory API is running',
   });
 });
+
+app.use('/api/orders', ordersRoutes);
 
 module.exports = app;
