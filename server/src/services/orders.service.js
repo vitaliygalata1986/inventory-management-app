@@ -57,7 +57,14 @@ const getOrderById = async (id) => {
   return order;
 };
 
+const deleteOrder = async (id) => {
+  const affectedRows = await ordersRepository.deleteById(id);
+
+  return affectedRows > 0;
+};
+
 module.exports = {
   getAllOrders,
   getOrderById,
+  deleteOrder,
 };
