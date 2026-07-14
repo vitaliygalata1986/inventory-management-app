@@ -1,7 +1,7 @@
 const productsRepository = require('../repositories/products.repository');
 
-const getAllProducts = async () => {
-  const rows = await productsRepository.findAll();
+const getAllProducts = async (typeId = null) => {
+  const rows = await productsRepository.findAll(typeId);
 
   const productsMap = new Map();
 
