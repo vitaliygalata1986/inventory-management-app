@@ -55,6 +55,58 @@ const findAll = async () => {
   return rows;
 };
 
+const findById = async (id) => {
+  const [rows] = await pool.query(
+    `
+      SELECT
+        o.id,
+        o.title,
+        o.description,
+        o.created_at AS createdAt,
+        o.updated_at AS updatedAt,
+
+        p.id AS productId,
+        p.serial_number AS serialNumber,
+        p.title AS productTitle,
+        p.photo,
+        p.specification,
+        p.warranty_start AS warrantyStart,
+        p.warranty_end AS warrantyEnd,
+
+        pt.id AS typeId,
+        pt.name AS typeName,
+
+        pc.id AS conditionId,
+        pc.name AS conditionName,
+
+        ps.id AS statusId,
+        ps.name AS statusName
+
+      FROM orders AS o
+
+      LEFT JOIN products AS p
+        ON p.order_id = o.id
+
+      LEFT JOIN product_types AS pt
+        ON pt.id = p.product_type_id
+
+      LEFT JOIN product_conditions AS pc
+        ON pc.id = p.condition_id
+
+      LEFT JOIN product_statuses AS ps
+        ON ps.id = p.status_id
+
+      WHERE o.id = ?
+
+      ORDER BY p.id ASC
+    `,
+    [id],
+  );
+
+  return rows;
+};
+
 module.exports = {
   findAll,
+  findById,
 };

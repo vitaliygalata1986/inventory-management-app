@@ -6,6 +6,58 @@ const getAllOrders = async () => {
   return orders;
 };
 
+const getOrderById = async (id) => {
+  const rows = await ordersRepository.findById(id);
+
+  if (rows.length === 0) {
+    return null;
+  }
+
+  const order = {
+    id: rows[0].id,
+    title: rows[0].title,
+    description: rows[0].description,
+    createdAt: rows[0].createdAt,
+    updatedAt: rows[0].updatedAt,
+    products: [],
+  };
+
+  rows.forEach((row) => {
+    if (row.productId !== null) {
+      order.products.push({
+        id: row.productId,
+        serialNumber: row.serialNumber,
+        title: row.productTitle,
+        photo: row.photo,
+        specification: row.specification,
+
+        type: {
+          id: row.typeId,
+          name: row.typeName,
+        },
+
+        condition: {
+          id: row.conditionId,
+          name: row.conditionName,
+        },
+
+        status: {
+          id: row.statusId,
+          name: row.statusName,
+        },
+
+        guarantee: {
+          start: row.warrantyStart,
+          end: row.warrantyEnd,
+        },
+      });
+    }
+  });
+
+  return order;
+};
+
 module.exports = {
   getAllOrders,
+  getOrderById,
 };
