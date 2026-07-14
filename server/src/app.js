@@ -3,6 +3,7 @@ const cors = require('cors');
 
 const ordersRoutes = require('./routes/orders.routes');
 const productsRoutes = require('./routes/products.routes');
+const productTypesRoutes = require('./routes/product-types.routes');
 
 const app = express();
 
@@ -18,5 +19,6 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/orders', ordersRoutes);
 app.use('/api/products', productsRoutes);
+app.use('/api/product-types', productTypesRoutes);
 
 module.exports = app;
