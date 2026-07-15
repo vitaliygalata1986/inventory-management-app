@@ -1,0 +1,132 @@
+.orders-page__header {
+  margin-bottom: 56px;
+}
+
+.orders-page__add-button {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 4px solid #79b62f;
+  background: linear-gradient(to bottom, #8bcf45 0%, #78bd32 100%);
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.orders-page__add-button:hover,
+.orders-page__add-button:focus,
+.orders-page__add-button:active {
+  border-color: #79b62f;
+  background: linear-gradient(to bottom, #8bcf45 0%, #78bd32 100%);
+  color: #ffffff;
+}
+
+.orders-page__add-button i {
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.orders-page__title {
+  color: #2f3d45;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.orders-page__list {
+  max-width: 1430px;
+}
+
+.order-card {
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 1fr)
+    170px
+    220px
+    190px
+    40px;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 28px;
+  border: 1px solid #cad5db;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.order-card__title {
+  color: #57717f;
+  font-size: 20px;
+  text-decoration: underline;
+}
+
+.order-card__products {
+  justify-self: center;
+}
+
+.order-card__products-icon {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd7dd;
+  border-radius: 50%;
+  color: #607d8b;
+  font-size: 22px;
+}
+
+.order-card__products-icon i {
+  line-height: 1;
+}
+
+.order-card__products-count {
+  color: #5b7481;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.order-card__products-label {
+  margin-top: 3px;
+  color: #9aadb7;
+  font-size: 13px;
+}
+
+.order-card__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #57717f;
+  font-size: 14px;
+  text-align: center;
+}
+
+.order-card__date-short {
+  color: #9aadb7;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.order-card__price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #57717f;
+}
+
+.order-card__price-secondary {
+  color: #9aadb7;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.order-card__price-primary {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.order-card__delete {
+  color: #9aadb7;
+}
