@@ -1,0 +1,16 @@
+.layout {
+  background-color: #edf1f3;
+}
+
+.layout__body {
+  min-height: calc(100vh - 72px);
+}
+
+.layout__content {
+  min-width: 0;
+  padding: 64px 72px;
+}
+
+.layout__content .animate__animated {
+  --animate-duration: 350ms;
+}
