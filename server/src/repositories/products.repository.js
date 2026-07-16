@@ -74,6 +74,19 @@ const findAll = async (typeId = null) => {
   return rows;
 };
 
+const deleteById = async (id) => {
+  const [result] = await pool.query(
+    `
+      DELETE FROM products
+      WHERE id = ?
+    `,
+    [id],
+  );
+
+  return result.affectedRows;
+};
+
 module.exports = {
   findAll,
+  deleteById,
 };

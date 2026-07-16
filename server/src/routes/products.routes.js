@@ -6,4 +6,6 @@ const router = express.Router();
 
 router.get('/', productsController.getAllProducts);
 
+router.delete('/:id', productsController.deleteProduct);
+
 module.exports = router;

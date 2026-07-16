@@ -59,6 +59,13 @@ const getAllProducts = async (typeId = null) => {
   return Array.from(productsMap.values());
 };
 
+const deleteProduct = async (id) => {
+  const affectedRows = await productsRepository.deleteById(id);
+
+  return affectedRows > 0;
+};
+
 module.exports = {
   getAllProducts,
+  deleteProduct,
 };
