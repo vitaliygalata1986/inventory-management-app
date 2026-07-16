@@ -1,16 +1,25 @@
 import './OrderCard.css';
 
 const OrderCard = ({
+  id,
   title,
   productCount,
   shortDate,
   formattedDate,
   totalUsd,
   totalUah,
+  onSelect,
+  isSelected,
 }) => {
   return (
-    <article className="order-card">
-      <button className="order-card__title btn p-0 text-start" type="button">
+    <article
+      className={`order-card ${isSelected ? 'order-card--selected' : ''}`}
+    >
+      <button
+        className="order-card__title btn p-0 text-start"
+        type="button"
+        onClick={() => onSelect?.(id)}
+      >
         {title}
       </button>
 
@@ -43,6 +52,14 @@ const OrderCard = ({
         aria-label={`Удалить приход ${title}`}
       >
         <i className="bi bi-trash" />
+      </button>
+      <button
+        className="order-card__open btn"
+        type="button"
+        aria-label={`Открыть приход ${title}`}
+        onClick={() => onSelect?.(id)}
+      >
+        <i className="bi bi-chevron-right" aria-hidden="true" />
       </button>
     </article>
   );
