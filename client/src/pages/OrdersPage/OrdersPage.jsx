@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import OrderCard from '../../components/OrderCard/OrderCard';
@@ -13,7 +13,16 @@ import { formatLongDate, formatShortDate } from '../../utils/date';
 import './OrdersPage.css';
 
 const OrdersPage = () => {
+  const [orderToDelete, setOrderToDelete] = useState(null);
   const dispatch = useDispatch();
+
+  const handleOpenDeleteModal = (order) => {
+    setOrderToDelete(order);
+  };
+
+  const handleCloseDeleteModal = () => {
+    setOrderToDelete(null);
+  };
 
   const {
     items: orders,
@@ -81,6 +90,7 @@ const OrdersPage = () => {
                 totalUsd={order.totalUsd}
                 totalUah={order.totalUah}
                 onSelect={handleSelectOrder}
+                onDelete={() => handleOpenDeleteModal(order)}
                 isSelected={selectedOrderId === order.id}
               />
             ))}
@@ -156,6 +166,67 @@ const OrdersPage = () => {
               </div>
             </aside>
           )}
+        </div>
+      )}
+      {orderToDelete && (
+        <div className="delete-modal">
+          <button
+            className="delete-modal__backdrop"
+            type="button"
+            aria-label="Закрыть окно подтверждения"
+            onClick={handleCloseDeleteModal}
+          />
+
+          <div
+            className="delete-modal__dialog animate__animated animate__zoomIn"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-order-title"
+          >
+            <button
+              className="delete-modal__close btn rounded-circle"
+              type="button"
+              aria-label="Закрыть окно"
+              onClick={handleCloseDeleteModal}
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
+
+            <h2 id="delete-order-title" className="delete-modal__title">
+              Вы уверены, что хотите удалить этот приход?
+            </h2>
+
+            <div className="delete-modal__content">
+              <div className="delete-modal__order">
+                <span className="delete-modal__status-dot" />
+
+                <div>
+                  <div className="delete-modal__order-title">
+                    {orderToDelete.title}
+                  </div>
+
+                  <div className="delete-modal__order-meta">
+                    {orderToDelete.productCount} продукт
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="delete-modal__actions">
+              <button
+                className="delete-modal__cancel btn"
+                type="button"
+                onClick={handleCloseDeleteModal}
+              >
+                Отменить
+              </button>
+
+              <button className="delete-modal__confirm btn" type="button">
+                <i className="bi bi-trash" aria-hidden="true" />
+                <span>Удалить</span>
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </section>

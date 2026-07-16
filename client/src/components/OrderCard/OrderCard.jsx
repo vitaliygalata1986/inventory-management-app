@@ -10,6 +10,7 @@ const OrderCard = ({
   totalUah,
   onSelect,
   isSelected,
+  onDelete,
 }) => {
   return (
     <article
@@ -50,6 +51,7 @@ const OrderCard = ({
         className="order-card__delete btn"
         type="button"
         aria-label={`Удалить приход ${title}`}
+        onClick={onDelete}
       >
         <i className="bi bi-trash" />
       </button>
