@@ -12,3 +12,9 @@ export const getOrderById = async (id) => {
   const response = await axios.get(`${API_URL}/orders/${id}`);
   return response.data;
 };
+
+export const deleteOrder = async (id) => {
+  const response = await axios.delete(`${API_URL}/orders/${id}`);
+
+  return response.data;
+};

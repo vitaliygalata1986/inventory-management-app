@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-import { getOrderById, getOrders } from './ordersApi';
+import { getOrderById, getOrders, deleteOrder } from './ordersApi';
 
 export const fetchOrders = createAsyncThunk(
   'orders/fetchOrders',
@@ -28,10 +28,27 @@ export const fetchOrderById = createAsyncThunk(
   },
 );
 
+export const deleteOrderById = createAsyncThunk(
+  'orders/deleteOrderById',
+  async (id, { rejectWithValue }) => {
+    try {
+      await deleteOrder(id);
+
+      return id;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || 'Не удалось удалить приход',
+      );
+    }
+  },
+);
+
 const initialState = {
   items: [],
   loading: false,
   error: null,
+  deleteLoading: false,
+  deleteError: null,
   selectedOrderId: null,
   selectedOrder: null,
   selectedOrderLoading: false,
@@ -47,6 +64,9 @@ const ordersSlice = createSlice({
       state.selectedOrderId = null;
       state.selectedOrderLoading = false;
       state.selectedOrderError = null;
+    },
+    clearDeleteError: (state) => {
+      state.deleteError = null;
     },
   },
   extraReducers: (builder) => {
@@ -82,8 +102,31 @@ const ordersSlice = createSlice({
         state.selectedOrderId = null;
         state.selectedOrderError =
           action.payload || 'Не удалось загрузить приход';
+      })
+      .addCase(deleteOrderById.pending, (state) => {
+        state.deleteLoading = true;
+        state.deleteError = null;
+      })
+
+      .addCase(deleteOrderById.fulfilled, (state, action) => {
+        state.deleteLoading = false;
+
+        state.items = state.items.filter(
+          (order) => order.id !== action.payload,
+        );
+
+        if (state.selectedOrderId === action.payload) {
+          state.selectedOrderId = null;
+          state.selectedOrder = null;
+          state.selectedOrderLoading = false;
+          state.selectedOrderError = null;
+        }
+      })
+      .addCase(deleteOrderById.rejected, (state, action) => {
+        state.deleteLoading = false;
+        state.deleteError = action.payload || 'Не удалось удалить приход';
       });
   },
 });
-export const { clearSelectedOrder } = ordersSlice.actions;
+export const { clearSelectedOrder, clearDeleteError } = ordersSlice.actions;
 export default ordersSlice.reducer;

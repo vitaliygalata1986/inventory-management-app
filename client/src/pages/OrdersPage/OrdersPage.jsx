@@ -5,7 +5,9 @@ import OrderCard from '../../components/OrderCard/OrderCard';
 import {
   fetchOrders,
   fetchOrderById,
+  deleteOrderById,
   clearSelectedOrder,
+  clearDeleteError,
 } from '../../features/orders/ordersSlice';
 
 import { formatLongDate, formatShortDate } from '../../utils/date';
@@ -17,10 +19,12 @@ const OrdersPage = () => {
   const dispatch = useDispatch();
 
   const handleOpenDeleteModal = (order) => {
+    dispatch(clearDeleteError());
     setOrderToDelete(order);
   };
 
   const handleCloseDeleteModal = () => {
+    dispatch(clearDeleteError());
     setOrderToDelete(null);
   };
 
@@ -32,6 +36,8 @@ const OrdersPage = () => {
     selectedOrderLoading,
     selectedOrderError,
     selectedOrderId,
+    deleteLoading,
+    deleteError,
   } = useSelector((state) => state.orders);
 
   const handleSelectOrder = (id) => {
@@ -40,6 +46,18 @@ const OrdersPage = () => {
 
   const handleCloseOrder = () => {
     dispatch(clearSelectedOrder());
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!orderToDelete) {
+      return;
+    }
+
+    const resultAction = await dispatch(deleteOrderById(orderToDelete.id));
+
+    if (deleteOrderById.fulfilled.match(resultAction)) {
+      setOrderToDelete(null);
+    }
   };
 
   useEffect(() => {
@@ -220,6 +238,15 @@ const OrdersPage = () => {
               </div>
             </div>
 
+            {deleteError && (
+              <div
+                className="delete-modal__error alert alert-danger mb-0"
+                role="alert"
+              >
+                {deleteError}
+              </div>
+            )}
+
             <div className="delete-modal__actions">
               <button
                 className="delete-modal__cancel btn"
@@ -229,9 +256,14 @@ const OrdersPage = () => {
                 Отменить
               </button>
 
-              <button className="delete-modal__confirm btn" type="button">
+              <button
+                className="delete-modal__confirm btn"
+                type="button"
+                disabled={deleteLoading}
+                onClick={handleConfirmDelete}
+              >
                 <i className="bi bi-trash" aria-hidden="true" />
-                <span>Удалить</span>
+                <span>{deleteLoading ? 'Удаление...' : 'Удалить'}</span>
               </button>
             </div>
           </div>
