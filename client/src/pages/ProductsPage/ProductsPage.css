@@ -1,0 +1,10 @@
+.products-page__title {
+  margin-bottom: 40px;
+  color: #2f3d45;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.products-page__list {
+  max-width: 100%;
+}
