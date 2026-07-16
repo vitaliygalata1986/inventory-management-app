@@ -11,7 +11,9 @@ const getAllProducts = async (typeId = null) => {
         id: row.id,
         serialNumber: row.serialNumber,
         title: row.title,
-        photo: row.photo,
+        photoUrl: row.photo
+          ? `${process.env.SERVER_URL}/images/${row.photo}`
+          : null,
         specification: row.specification,
 
         type: {
