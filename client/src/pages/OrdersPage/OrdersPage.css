@@ -238,7 +238,7 @@
   padding: 0;
   border: 0;
   background-color: #ffffff;
-  box-shadow: 0 3px 12px rgb(31 45 55 / 20%);
+  box-shadow: 0 3px 12px rgb(31 45 55 / 30%);
   color: #8ca0aa;
 }
 
@@ -263,9 +263,9 @@
 
 .delete-modal__order {
   display: grid;
-  grid-template-columns: 14px minmax(0, 1fr);
+  grid-template-columns: 14px 64px minmax(0, 1fr);
   align-items: center;
-  gap: 28px;
+  gap: 18px;
   min-height: 64px;
   padding: 10px 42px;
 }
@@ -287,6 +287,14 @@
   margin-top: 3px;
   color: #97aab3;
   font-size: 13px;
+  text-decoration: underline;
+}
+
+.delete-modal__product-image {
+  display: block;
+  width: 58px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .delete-modal__actions {

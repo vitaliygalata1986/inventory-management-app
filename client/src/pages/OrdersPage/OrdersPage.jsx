@@ -200,13 +200,21 @@ const OrdersPage = () => {
               <div className="delete-modal__order">
                 <span className="delete-modal__status-dot" />
 
+                {orderToDelete.previewProduct?.photoUrl && (
+                  <img
+                    className="delete-modal__product-image"
+                    src={orderToDelete.previewProduct.photoUrl}
+                    alt={orderToDelete.previewProduct.title}
+                  />
+                )}
+
                 <div>
                   <div className="delete-modal__order-title">
-                    {orderToDelete.title}
+                    {orderToDelete.previewProduct?.title}
                   </div>
 
                   <div className="delete-modal__order-meta">
-                    {orderToDelete.productCount} продукт
+                    {orderToDelete.previewProduct?.serialNumber}
                   </div>
                 </div>
               </div>
