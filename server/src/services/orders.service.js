@@ -3,7 +3,26 @@ const ordersRepository = require('../repositories/orders.repository');
 const getAllOrders = async () => {
   const orders = await ordersRepository.findAll();
 
-  return orders;
+  return orders.map((order) => ({
+    id: order.id,
+    title: order.title,
+    description: order.description,
+    createdAt: order.createdAt,
+    updatedAt: order.updatedAt,
+    productCount: order.productCount,
+    totalUsd: order.totalUsd,
+    totalUah: order.totalUah,
+
+    previewProduct: order.previewProductTitle
+      ? {
+          title: order.previewProductTitle,
+          serialNumber: order.previewProductSerialNumber,
+          photoUrl: order.previewProductPhoto
+            ? `${process.env.SERVER_URL}/images/${order.previewProductPhoto}`
+            : null,
+        }
+      : null,
+  }));
 };
 
 const getOrderById = async (id) => {

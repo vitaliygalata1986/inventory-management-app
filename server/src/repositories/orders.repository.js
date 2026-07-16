@@ -29,7 +29,31 @@ const findAll = async () => {
           END
         ),
         0
-      ) AS totalUah
+      ) AS totalUah,
+
+      (
+        SELECT p_preview.title
+        FROM products AS p_preview
+        WHERE p_preview.order_id = o.id
+        ORDER BY p_preview.id ASC
+        LIMIT 1
+      ) AS previewProductTitle,
+
+      (
+        SELECT p_preview.serial_number
+        FROM products AS p_preview
+        WHERE p_preview.order_id = o.id
+        ORDER BY p_preview.id ASC
+        LIMIT 1
+      ) AS previewProductSerialNumber,
+
+      (
+        SELECT p_preview.photo
+        FROM products AS p_preview
+        WHERE p_preview.order_id = o.id
+        ORDER BY p_preview.id ASC
+        LIMIT 1
+      ) AS previewProductPhoto
 
     FROM orders AS o
 
