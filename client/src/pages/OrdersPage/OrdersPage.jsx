@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import OrderCard from '../../components/OrderCard/OrderCard';
+
+import {
+  getProductStatusLabel,
+  getProductStatusModifier,
+} from '../../utils/productStatus';
+
 import {
   fetchOrders,
   fetchOrderById,
@@ -150,7 +156,11 @@ const OrdersPage = () => {
               <div className="order-details__products">
                 {selectedOrder.products.map((product) => (
                   <div className="order-product" key={product.id}>
-                    <span className="order-product__status-dot" />
+                    <span
+                      className={`order-product__status-dot order-product__status-dot--${getProductStatusModifier(
+                        product.status?.name,
+                      )}`}
+                    />
 
                     <img
                       className="order-product__image"
@@ -168,8 +178,12 @@ const OrdersPage = () => {
                       </div>
                     </div>
 
-                    <div className="order-product__status">
-                      {product.status?.name || 'Статус не указан'}
+                    <div
+                      className={`order-product__status order-product__status--${getProductStatusModifier(
+                        product.status?.name,
+                      )}`}
+                    >
+                      {getProductStatusLabel(product.status?.name)}
                     </div>
 
                     <button
@@ -216,7 +230,11 @@ const OrdersPage = () => {
 
             <div className="delete-modal__content">
               <div className="delete-modal__order">
-                <span className="delete-modal__status-dot" />
+                <span
+                  className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
+                    orderToDelete.previewProduct?.status?.name,
+                  )}`}
+                />
 
                 {orderToDelete.previewProduct?.photoUrl && (
                   <img
@@ -226,7 +244,7 @@ const OrdersPage = () => {
                   />
                 )}
 
-                <div>
+                <div className="delete-modal__product-info">
                   <div className="delete-modal__order-title">
                     {orderToDelete.previewProduct?.title}
                   </div>
@@ -234,6 +252,16 @@ const OrdersPage = () => {
                   <div className="delete-modal__order-meta">
                     {orderToDelete.previewProduct?.serialNumber}
                   </div>
+                </div>
+
+                <div
+                  className={`delete-modal__product-status delete-modal__product-status--${getProductStatusModifier(
+                    orderToDelete.previewProduct?.status?.name,
+                  )}`}
+                >
+                  {getProductStatusLabel(
+                    orderToDelete.previewProduct?.status?.name,
+                  )}
                 </div>
               </div>
             </div>

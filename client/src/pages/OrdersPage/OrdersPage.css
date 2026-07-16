@@ -120,7 +120,22 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
+}
+
+.order-product__status-dot--available {
   background-color: #b9dc22;
+}
+
+.order-product__status-dot--repair {
+  background-color: #263b46;
+}
+
+.order-product__status--available {
+  color: #a8cf20;
+}
+
+.order-product__status--repair {
+  color: #405761;
 }
 
 .order-product__image {
@@ -149,7 +164,15 @@
 }
 
 .order-product__status {
+  font-weight: 400;
+}
+
+.order-product__status--available {
   color: #a8cf20;
+}
+
+.order-product__status--repair {
+  color: #405761;
 }
 
 .order-product__delete {
@@ -263,7 +286,7 @@
 
 .delete-modal__order {
   display: grid;
-  grid-template-columns: 14px 64px minmax(0, 1fr);
+  grid-template-columns: 14px 64px minmax(0, 1fr) 120px;
   align-items: center;
   gap: 18px;
   min-height: 64px;
@@ -274,7 +297,22 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #83d72e;
+}
+
+.delete-modal__status-dot--available {
+  background-color: #b9dc22;
+}
+
+.delete-modal__status-dot--repair {
+  background-color: #263b46;
+}
+
+.delete-modal__product-status--available {
+  color: #a8cf20;
+}
+
+.delete-modal__product-status--repair {
+  color: #405761;
 }
 
 .delete-modal__order-title {
