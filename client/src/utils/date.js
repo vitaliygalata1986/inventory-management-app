@@ -42,20 +42,16 @@ export const formatLongDate = (dateString) => {
   return `${day} / ${month} / ${year}`;
 };
 
-export const formatWarrantyDate = (date) => {
-  if (!date) {
+export const formatWarrantyDate = (dateString) => {
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) {
     return '';
   }
 
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return '';
-  }
-
-  const day = String(parsedDate.getDate()).padStart(2, '0');
-  const month = String(parsedDate.getMonth() + 1).padStart(2, '0');
-  const year = parsedDate.getFullYear();
+  const day = padNumber(date.getDate());
+  const month = padNumber(date.getMonth() + 1);
+  const year = date.getFullYear();
 
   return `${day} / ${month} / ${year}`;
 };

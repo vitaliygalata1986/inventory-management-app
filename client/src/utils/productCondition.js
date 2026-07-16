@@ -1,6 +1,6 @@
 export const PRODUCT_CONDITION_LABELS = {
-  new: 'Новый',
-  used: 'Б/У',
+  new: 'новый',
+  used: 'Б / У',
 };
 
 export const getProductConditionLabel = (conditionName) => {

@@ -4,7 +4,11 @@ import {
 } from '../../utils/productStatus';
 
 import { getProductConditionLabel } from '../../utils/productCondition';
-import { formatWarrantyDate } from '../../utils/date';
+import {
+  formatLongDate,
+  formatShortDate,
+  formatWarrantyDate,
+} from '../../utils/date';
 
 import './ProductCard.css';
 
@@ -67,9 +71,15 @@ const ProductCard = ({ product }) => {
 
       <div className="product-card__order">
         <div className="product-card__order-title">{product.order?.title}</div>
+      </div>
 
-        <div className="product-card__order-date">
-          {formatWarrantyDate(product.date)}
+      <div className="product-card__order-date">
+        <div className="product-card__order-date-short">
+          {formatShortDate(product.date)}
+        </div>
+
+        <div className="product-card__order-date-long">
+          {formatLongDate(product.date)}
         </div>
       </div>
 
