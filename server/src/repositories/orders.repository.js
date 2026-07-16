@@ -53,7 +53,27 @@ const findAll = async () => {
         WHERE p_preview.order_id = o.id
         ORDER BY p_preview.id ASC
         LIMIT 1
-      ) AS previewProductPhoto
+      ) AS previewProductPhoto,
+
+            (
+        SELECT ps_preview.id
+        FROM products AS p_preview
+        LEFT JOIN product_statuses AS ps_preview
+          ON ps_preview.id = p_preview.status_id
+        WHERE p_preview.order_id = o.id
+        ORDER BY p_preview.id ASC
+        LIMIT 1
+      ) AS previewProductStatusId,
+
+      (
+        SELECT ps_preview.name
+        FROM products AS p_preview
+        LEFT JOIN product_statuses AS ps_preview
+          ON ps_preview.id = p_preview.status_id
+        WHERE p_preview.order_id = o.id
+        ORDER BY p_preview.id ASC
+        LIMIT 1
+      ) AS previewProductStatusName
 
     FROM orders AS o
 

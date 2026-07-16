@@ -20,6 +20,10 @@ const getAllOrders = async () => {
           photoUrl: order.previewProductPhoto
             ? `${process.env.SERVER_URL}/images/${order.previewProductPhoto}`
             : null,
+          status: {
+            id: order.previewProductStatusId,
+            name: order.previewProductStatusName,
+          },
         }
       : null,
   }));
