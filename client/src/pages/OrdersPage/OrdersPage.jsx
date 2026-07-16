@@ -111,12 +111,26 @@ const OrdersPage = () => {
 
               <h2 className="order-details__title">{selectedOrder.title}</h2>
 
+              <button className="order-details__add-product btn" type="button">
+                <span className="order-details__add-product-icon">
+                  <i className="bi bi-plus-lg" aria-hidden="true" />
+                </span>
+
+                <span>Добавить продукт</span>
+              </button>
+
               <div className="order-details__products">
                 {selectedOrder.products.map((product) => (
                   <div className="order-product" key={product.id}>
                     <span className="order-product__status-dot" />
 
-                    <div>
+                    <img
+                      className="order-product__image"
+                      src={product.photoUrl}
+                      alt={product.title}
+                    />
+
+                    <div className="order-product__info">
                       <div className="order-product__title">
                         {product.title}
                       </div>
@@ -127,8 +141,16 @@ const OrdersPage = () => {
                     </div>
 
                     <div className="order-product__status">
-                      {product.status.name}
+                      {product.status?.name || 'Статус не указан'}
                     </div>
+
+                    <button
+                      className="order-product__delete btn"
+                      type="button"
+                      aria-label={`Удалить продукт ${product.title}`}
+                    >
+                      <i className="bi bi-trash" aria-hidden="true" />
+                    </button>
                   </div>
                 ))}
               </div>
