@@ -28,7 +28,9 @@ const getOrderById = async (id) => {
         id: row.productId,
         serialNumber: row.serialNumber,
         title: row.productTitle,
-        photo: row.photo,
+        photoUrl: row.photo
+          ? `${process.env.SERVER_URL}/images/${row.photo}`
+          : null,
         specification: row.specification,
 
         type: {
