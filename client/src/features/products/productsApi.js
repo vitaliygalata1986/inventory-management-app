@@ -11,3 +11,9 @@ export const getProducts = async (typeId = '') => {
 
   return response.data;
 };
+
+export const deleteProduct = async (id) => {
+  await axios.delete(`${API_URL}/products/${id}`);
+
+  return id;
+};

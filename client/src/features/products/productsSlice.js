@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-import { getProducts } from './productsApi';
+import { getProducts, deleteProduct } from './productsApi';
 
 export const fetchProducts = createAsyncThunk(
   'products/fetchProducts',
@@ -15,11 +15,26 @@ export const fetchProducts = createAsyncThunk(
   },
 );
 
+export const deleteProductById = createAsyncThunk(
+  'products/deleteProductById',
+  async (id, { rejectWithValue }) => {
+    try {
+      return await deleteProduct(id);
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || 'Не удалось удалить продукт',
+      );
+    }
+  },
+);
+
 const initialState = {
   items: [],
   loading: false,
   error: null,
   selectedTypeId: '',
+  deleteLoading: false,
+  deleteError: null,
 };
 
 const productsSlice = createSlice({
@@ -28,6 +43,9 @@ const productsSlice = createSlice({
   reducers: {
     setSelectedTypeId: (state, action) => {
       state.selectedTypeId = action.payload;
+    },
+    clearDeleteError: (state) => {
+      state.deleteError = null;
     },
   },
   extraReducers: (builder) => {
@@ -43,10 +61,24 @@ const productsSlice = createSlice({
       .addCase(fetchProducts.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Не удалось загрузить продукты';
+      })
+      .addCase(deleteProductById.pending, (state) => {
+        state.deleteLoading = true;
+        state.deleteError = null;
+      })
+      .addCase(deleteProductById.fulfilled, (state, action) => {
+        state.deleteLoading = false;
+        state.items = state.items.filter(
+          (product) => product.id !== action.payload,
+        );
+      })
+      .addCase(deleteProductById.rejected, (state, action) => {
+        state.deleteLoading = false;
+        state.deleteError = action.payload || 'Не удалось удалить продукт';
       });
   },
 });
 
-export const { setSelectedTypeId } = productsSlice.actions;
+export const { setSelectedTypeId, clearDeleteError } = productsSlice.actions;
 
 export default productsSlice.reducer;

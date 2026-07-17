@@ -12,7 +12,7 @@ import {
 
 import './ProductCard.css';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onDelete }) => {
   const statusModifier = getProductStatusModifier(product.status?.name);
 
   const usdPrice = product.prices?.find((price) => price.symbol === 'USD');
@@ -87,6 +87,7 @@ const ProductCard = ({ product }) => {
         className="product-card__delete btn"
         type="button"
         aria-label={`Удалить продукт ${product.title}`}
+        onClick={() => onDelete?.(product)}
       >
         <i className="bi bi-trash" aria-hidden="true" />
       </button>
