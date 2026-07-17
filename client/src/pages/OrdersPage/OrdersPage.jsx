@@ -227,43 +227,60 @@ const OrdersPage = () => {
             <h2 id="delete-order-title" className="delete-modal__title">
               Вы уверены, что хотите удалить этот приход?
             </h2>
-
             <div className="delete-modal__content">
-              <div className="delete-modal__order">
-                <span
-                  className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
-                    orderToDelete.previewProduct?.status?.name,
-                  )}`}
-                />
-
-                {orderToDelete.previewProduct?.photoUrl && (
-                  <img
-                    className="delete-modal__product-image"
-                    src={orderToDelete.previewProduct.photoUrl}
-                    alt={orderToDelete.previewProduct.title}
+              {orderToDelete.previewProduct ? (
+                <div className="delete-modal__order">
+                  <span
+                    className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
+                      orderToDelete.previewProduct.status?.name,
+                    )}`}
+                    aria-hidden="true"
                   />
-                )}
 
-                <div className="delete-modal__product-info">
-                  <div className="delete-modal__order-title">
-                    {orderToDelete.previewProduct?.title}
-                  </div>
-
-                  <div className="delete-modal__order-meta">
-                    {orderToDelete.previewProduct?.serialNumber}
-                  </div>
-                </div>
-
-                <div
-                  className={`delete-modal__product-status delete-modal__product-status--${getProductStatusModifier(
-                    orderToDelete.previewProduct?.status?.name,
-                  )}`}
-                >
-                  {getProductStatusLabel(
-                    orderToDelete.previewProduct?.status?.name,
+                  {orderToDelete.previewProduct.photoUrl ? (
+                    <img
+                      className="delete-modal__product-image"
+                      src={orderToDelete.previewProduct.photoUrl}
+                      alt={orderToDelete.previewProduct.title}
+                    />
+                  ) : (
+                    <div
+                      className="delete-modal__product-image"
+                      aria-hidden="true"
+                    />
                   )}
+
+                  <div className="delete-modal__product-info">
+                    <div className="delete-modal__order-title">
+                      {orderToDelete.previewProduct.title}
+                    </div>
+
+                    <div className="delete-modal__order-meta">
+                      {orderToDelete.previewProduct.serialNumber}
+                    </div>
+                  </div>
+
+                  <div
+                    className={`delete-modal__product-status delete-modal__product-status--${getProductStatusModifier(
+                      orderToDelete.previewProduct.status?.name,
+                    )}`}
+                  >
+                    {getProductStatusLabel(
+                      orderToDelete.previewProduct.status?.name,
+                    )}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="delete-modal__empty-order">
+                  <div className="delete-modal__empty-order-title">
+                    {orderToDelete.title}
+                  </div>
+
+                  <div className="delete-modal__empty-order-meta">
+                    В этом приходе нет продуктов
+                  </div>
+                </div>
+              )}
             </div>
 
             {deleteError && (

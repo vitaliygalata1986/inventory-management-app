@@ -389,3 +389,20 @@
   font-size: 14px;
   text-align: center;
 }
+
+.delete-modal__empty-order {
+  min-height: 76px;
+  padding: 16px 42px;
+}
+
+.delete-modal__empty-order-title {
+  color: #405761;
+  font-size: 16px;
+  text-decoration: underline;
+}
+
+.delete-modal__empty-order-meta {
+  margin-top: 4px;
+  color: #97aab3;
+  font-size: 13px;
+}
