@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import ProductCard from '../../components/ProductCard/ProductCard';
 
+import { fetchProductTypes } from '../../features/productTypes/productTypesSlice';
+
 import {
   getProductStatusLabel,
   getProductStatusModifier,
@@ -13,6 +15,7 @@ import {
   clearDeleteError,
   deleteProductById,
   fetchProducts,
+  setSelectedTypeId,
 } from '../../features/products/productsSlice';
 
 import './ProductsPage.css';
@@ -28,7 +31,10 @@ const ProductsPage = () => {
     error,
     deleteLoading,
     deleteError,
+    selectedTypeId,
   } = useSelector((state) => state.products);
+
+  const { items: productTypes } = useSelector((state) => state.productTypes);
 
   const handleOpenDeleteModal = (product) => {
     dispatch(clearDeleteError());
@@ -58,11 +64,47 @@ const ProductsPage = () => {
 
   useEffect(() => {
     dispatch(fetchProducts());
+    dispatch(fetchProductTypes());
   }, [dispatch]);
+
+  const handleTypeChange = (event) => {
+    const typeId = event.target.value;
+
+    dispatch(setSelectedTypeId(typeId));
+    dispatch(fetchProducts(typeId));
+  };
 
   return (
     <section className="products-page">
-      <h1 className="products-page__title">Продукты / {products.length}</h1>
+      <div className="products-page__header d-flex align-items-center gap-4 mb-5">
+        <h1 className="products-page__title mb-0">
+          Продукты / {products.length}
+        </h1>
+
+        <div className="products-page__filter d-flex align-items-center gap-2">
+          <label
+            htmlFor="product-type-filter"
+            className="products-page__filter-label mb-0"
+          >
+            Тип:
+          </label>
+
+          <select
+            id="product-type-filter"
+            className="form-select products-page__filter-select"
+            value={selectedTypeId}
+            onChange={handleTypeChange}
+          >
+            <option value="">Все</option>
+
+            {productTypes.map((type) => (
+              <option key={type.id} value={type.id}>
+                {type.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       {loading && (
         <div className="alert alert-secondary" role="status">

@@ -1,5 +1,4 @@
 .product-card {
-  display: grid;
   grid-template-columns:
     14px
     64px
@@ -12,19 +11,15 @@
     minmax(170px, 1fr)
     145px
     30px;
-  align-items: center;
   min-height: 76px;
   padding: 8px 24px;
-  border: 1px solid #cad5db;
-  border-radius: 4px;
-  background-color: #ffffff;
   column-gap: 12px;
+  border-color: #cad5db !important;
 }
 
 .product-card__status-dot {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
 }
 
 .product-card__status-dot--available {
@@ -36,38 +31,23 @@
 }
 
 .product-card__image {
-  display: block;
   width: 64px;
   height: 48px;
   object-fit: contain;
 }
 
-.product-card__info {
+.product-card__info,
+.product-card__type {
   min-width: 0;
-}
-
-.product-card__title,
-.product-card__serial,
-.product-card__order-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.product-card__order-title {
-  text-decoration: underline;
 }
 
 .product-card__title {
   color: #405761;
-  text-decoration: underline;
 }
 
 .product-card__serial {
-  margin-top: 2px;
   color: #97aab3;
   font-size: 13px;
-  text-decoration: underline;
 }
 
 .product-card__status--available {
@@ -88,34 +68,12 @@
 }
 
 .product-card__price-secondary,
-.product-card__order-date,
 .product-card__specification {
   color: #9aadb7;
   font-size: 12px;
 }
 
-.product-card__order-date {
-  color: #57717f;
-  font-size: 14px;
-  text-align: center;
-}
-
-.product-card__order-date-short {
-  color: #9aadb7;
-  font-size: 12px;
-  line-height: 1.1;
-}
-
-.product-card__order-date-long {
-  margin-top: 2px;
-  line-height: 1.1;
-}
-
 .product-card__price-primary {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin-top: 2px;
   color: #57717f;
   font-size: 14px;
   line-height: 1.1;
@@ -125,25 +83,33 @@
   font-size: 11px;
 }
 
+.product-card__order-date {
+  color: #57717f;
+  font-size: 14px;
+}
+
+.product-card__order-date-short {
+  color: #9aadb7;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.product-card__order-date-long {
+  line-height: 1.1;
+}
+
+.product-card__specification {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .product-card__delete {
-  padding: 0;
   color: #9aadb7;
 }
 
 .product-card__delete:hover,
 .product-card__delete:focus {
   color: #718892;
-}
-
-.product-card__type {
-  min-width: 0;
-}
-
-.product-card__specification {
-  display: -webkit-box;
-  overflow: hidden;
-  color: #9aadb7;
-  font-size: 12px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }

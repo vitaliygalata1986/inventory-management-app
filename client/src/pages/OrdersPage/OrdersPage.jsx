@@ -78,13 +78,13 @@ const OrdersPage = () => {
 
   return (
     <section className="orders-page">
-      <div className="orders-page__header d-flex align-items-center gap-2">
+      <div className="d-flex align-items-center gap-2 mb-5">
         <button
-          className="orders-page__add-button btn rounded-circle"
+          className="orders-page__add-button btn d-inline-flex align-items-center justify-content-center rounded-circle p-0"
           type="button"
           aria-label="Добавить приход"
         >
-          <i className="bi bi-plus-lg" aria-hidden="true" />
+          <i className="bi bi-plus-lg lh-1" aria-hidden="true" />
         </button>
 
         <h1 className="orders-page__title mb-0">Приходы / {orders.length}</h1>
@@ -139,9 +139,9 @@ const OrdersPage = () => {
           )}
 
           {selectedOrder && !selectedOrderLoading && (
-            <aside className="order-details animate__animated animate__fadeInRight">
+            <aside className="order-details position-relative bg-white border rounded animate__animated animate__fadeInRight">
               <button
-                className="order-details__close btn rounded-circle"
+                className="order-details__close btn position-absolute d-inline-flex align-items-center justify-content-center rounded-circle p-0 border-0 bg-white"
                 type="button"
                 aria-label="Закрыть информацию о приходе"
                 onClick={handleCloseOrder}
@@ -149,21 +149,29 @@ const OrdersPage = () => {
                 <i className="bi bi-x-lg" aria-hidden="true" />
               </button>
 
-              <h2 className="order-details__title">{selectedOrder.title}</h2>
+              <h2 className="order-details__title fw-bold mb-0">
+                {selectedOrder.title}
+              </h2>
 
-              <button className="order-details__add-product btn" type="button">
-                <span className="order-details__add-product-icon">
-                  <i className="bi bi-plus-lg" aria-hidden="true" />
+              <button
+                className="order-details__add-product btn d-inline-flex align-items-center gap-2 p-0 border-0"
+                type="button"
+              >
+                <span className="order-details__add-product-icon d-inline-flex align-items-center justify-content-center rounded-circle">
+                  <i className="bi bi-plus-lg lh-1" aria-hidden="true" />
                 </span>
 
                 <span>Добавить продукт</span>
               </button>
 
-              <div className="order-details__products">
+              <div className="border-top">
                 {selectedOrder.products.map((product) => (
-                  <div className="order-product" key={product.id}>
+                  <div
+                    className="order-product d-grid align-items-center border-bottom"
+                    key={product.id}
+                  >
                     <span
-                      className={`order-product__status-dot order-product__status-dot--${getProductStatusModifier(
+                      className={`order-product__status-dot rounded-circle order-product__status-dot--${getProductStatusModifier(
                         product.status?.name,
                       )}`}
                       aria-hidden="true"
@@ -171,7 +179,7 @@ const OrdersPage = () => {
 
                     {product.photoUrl ? (
                       <img
-                        className="order-product__image"
+                        className="order-product__image d-block"
                         src={product.photoUrl}
                         alt={product.title}
                       />
@@ -182,12 +190,12 @@ const OrdersPage = () => {
                       />
                     )}
 
-                    <div className="order-product__info">
-                      <div className="order-product__title">
+                    <div className="min-width-0">
+                      <div className="order-product__title text-truncate text-decoration-underline">
                         {product.title}
                       </div>
 
-                      <div className="order-product__serial">
+                      <div className="order-product__serial mt-1">
                         {product.serialNumber}
                       </div>
                     </div>
@@ -201,7 +209,7 @@ const OrdersPage = () => {
                     </div>
 
                     <button
-                      className="order-product__delete btn"
+                      className="order-product__delete btn p-0 border-0"
                       type="button"
                       aria-label={`Удалить продукт ${product.title}`}
                     >

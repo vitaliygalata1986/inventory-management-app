@@ -1,10 +1,20 @@
 .products-page__title {
-  margin-bottom: 40px;
   color: #2f3d45;
   font-size: 32px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .products-page__list {
   max-width: 100%;
+}
+
+.products-page__filter-label {
+  color: #8296a3;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.products-page__filter-select {
+  width: 380px;
 }
