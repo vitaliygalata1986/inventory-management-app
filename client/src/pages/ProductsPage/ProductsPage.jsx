@@ -1,22 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import DeleteModal from '../../components/DeleteModal/DeleteModal';
 import ProductCard from '../../components/ProductCard/ProductCard';
+
 import {
   getProductStatusLabel,
   getProductStatusModifier,
 } from '../../utils/productStatus';
 
 import {
-  fetchProducts,
   clearDeleteError,
   deleteProductById,
+  fetchProducts,
 } from '../../features/products/productsSlice';
 
 import './ProductsPage.css';
 
 const ProductsPage = () => {
   const [productToDelete, setProductToDelete] = useState(null);
+
   const dispatch = useDispatch();
 
   const {
@@ -42,7 +45,7 @@ const ProductsPage = () => {
   };
 
   const handleConfirmDelete = async () => {
-    if (!productToDelete) {
+    if (!productToDelete || deleteLoading) {
       return;
     }
 
@@ -86,112 +89,51 @@ const ProductsPage = () => {
       )}
 
       {productToDelete && (
-        <div className="product-delete-modal">
-          <button
-            className="product-delete-modal__backdrop"
-            type="button"
-            aria-label="Закрыть окно подтверждения"
-            disabled={deleteLoading}
-            onClick={handleCloseDeleteModal}
-          />
+        <DeleteModal
+          title="Вы уверены, что хотите удалить этот продукт?"
+          titleId="delete-product-title"
+          loading={deleteLoading}
+          error={deleteError}
+          onClose={handleCloseDeleteModal}
+          onConfirm={handleConfirmDelete}
+        >
+          <div className="delete-modal__item">
+            <span
+              className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
+                productToDelete.status?.name,
+              )}`}
+              aria-hidden="true"
+            />
 
-          <div
-            className="product-delete-modal__dialog animate__animated animate__zoomIn"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-product-title"
-          >
-            <button
-              className="product-delete-modal__close btn rounded-circle"
-              type="button"
-              aria-label="Закрыть окно"
-              disabled={deleteLoading}
-              onClick={handleCloseDeleteModal}
-            >
-              <i className="bi bi-x-lg" aria-hidden="true" />
-            </button>
-
-            <h2
-              id="delete-product-title"
-              className="product-delete-modal__title"
-            >
-              Вы уверены, что хотите удалить этот продукт?
-            </h2>
-
-            <div className="product-delete-modal__content">
-              <div className="product-delete-modal__product">
-                <span
-                  className={`product-delete-modal__status-dot product-delete-modal__status-dot--${getProductStatusModifier(
-                    productToDelete.status?.name,
-                  )}`}
-                  aria-hidden="true"
-                />
-
-                {productToDelete.photoUrl ? (
-                  <img
-                    className="product-delete-modal__image"
-                    src={productToDelete.photoUrl}
-                    alt={productToDelete.title}
-                  />
-                ) : (
-                  <div
-                    className="product-delete-modal__image"
-                    aria-hidden="true"
-                  />
-                )}
-
-                <div className="product-delete-modal__info">
-                  <div className="product-delete-modal__product-title">
-                    {productToDelete.title}
-                  </div>
-
-                  <div className="product-delete-modal__serial">
-                    {productToDelete.serialNumber}
-                  </div>
-                </div>
-
-                <div
-                  className={`product-delete-modal__product-status product-delete-modal__product-status--${getProductStatusModifier(
-                    productToDelete.status?.name,
-                  )}`}
-                >
-                  {getProductStatusLabel(productToDelete.status?.name)}
-                </div>
-              </div>
-            </div>
-
-            {deleteError && (
-              <div
-                className="product-delete-modal__error alert alert-danger mb-0"
-                role="alert"
-              >
-                {deleteError}
-              </div>
+            {productToDelete.photoUrl ? (
+              <img
+                className="delete-modal__image"
+                src={productToDelete.photoUrl}
+                alt={productToDelete.title}
+              />
+            ) : (
+              <div className="delete-modal__image" aria-hidden="true" />
             )}
 
-            <div className="product-delete-modal__actions">
-              <button
-                className="product-delete-modal__cancel btn"
-                type="button"
-                disabled={deleteLoading}
-                onClick={handleCloseDeleteModal}
-              >
-                Отменить
-              </button>
+            <div className="delete-modal__info">
+              <div className="delete-modal__item-title">
+                {productToDelete.title}
+              </div>
 
-              <button
-                className="product-delete-modal__confirm btn"
-                type="button"
-                disabled={deleteLoading}
-                onClick={handleConfirmDelete}
-              >
-                <i className="bi bi-trash" aria-hidden="true" />
+              <div className="delete-modal__item-meta">
+                {productToDelete.serialNumber}
+              </div>
+            </div>
 
-                <span>{deleteLoading ? 'Удаление...' : 'Удалить'}</span>
-              </button>
+            <div
+              className={`delete-modal__item-status delete-modal__item-status--${getProductStatusModifier(
+                productToDelete.status?.name,
+              )}`}
+            >
+              {getProductStatusLabel(productToDelete.status?.name)}
             </div>
           </div>
-        </div>
+        </DeleteModal>
       )}
     </section>
   );
