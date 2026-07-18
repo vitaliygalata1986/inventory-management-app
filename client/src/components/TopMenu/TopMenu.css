@@ -12,19 +12,6 @@
   flex: 0 0 220px;
 }
 
-/* .top-menu__logo {
-  display: flex;
-  width: 38px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px 10px 16px 16px;
-  background-color: #79b82a;
-  color: #ffffff;
-  font-weight: 700;
-  text-transform: uppercase;
-} */
-
 .top-menu__logo {
   display: block;
   width: 38px;
@@ -57,4 +44,9 @@
 .top-menu__clock-icon {
   color: #83c734;
   font-size: 14px;
+}
+
+.top-menu__sessions-icon {
+  color: #83c734;
+  font-size: 15px;
 }
