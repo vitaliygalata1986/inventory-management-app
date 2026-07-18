@@ -17,10 +17,8 @@ const io = new Server(httpServer, {
   },
 });
 
-let activeSessions = 0;
-
 io.on('connection', (socket) => {
-  activeSessions += 1;
+  const activeSessions = io.engine.clientsCount;
 
   console.log(`Socket connected: ${socket.id}`);
   console.log(`Active sessions: ${activeSessions}`);
@@ -28,12 +26,14 @@ io.on('connection', (socket) => {
   io.emit('active-sessions', activeSessions);
 
   socket.on('disconnect', () => {
-    activeSessions = Math.max(0, activeSessions - 1);
+    setTimeout(() => {
+      const updatedActiveSessions = io.engine.clientsCount;
 
-    console.log(`Socket disconnected: ${socket.id}`);
-    console.log(`Active sessions: ${activeSessions}`);
+      console.log(`Socket disconnected: ${socket.id}`);
+      console.log(`Active sessions: ${updatedActiveSessions}`);
 
-    io.emit('active-sessions', activeSessions);
+      io.emit('active-sessions', updatedActiveSessions);
+    }, 0);
   });
 });
 

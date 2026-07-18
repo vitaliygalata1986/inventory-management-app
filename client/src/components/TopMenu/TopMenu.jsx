@@ -25,11 +25,13 @@ const TopMenu = () => {
     };
 
     socket.on('active-sessions', handleActiveSessions);
-    socket.connect();
+
+    if (!socket.connected) {
+      socket.connect();
+    }
 
     return () => {
       socket.off('active-sessions', handleActiveSessions);
-      socket.disconnect();
     };
   }, []);
 
