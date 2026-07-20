@@ -197,13 +197,10 @@ This removes the MySQL volume, recreates the database, and automatically execute
 
 ## Live Demo
 
-Application: https://inventory.example.com
+- **Application:** http://31.131.31.48:8080/orders
+- **Products:** http://31.131.31.48:8080/products
 
-Frontend:
+### API
 
-- https://inventory.example.com/orders
-- https://inventory.example.com/products
-
-API:
-
-- https://inventory.example.com/api/orders
+- **Orders API:** http://31.131.31.48:3001/api/orders
+- **Products API:** http://31.131.31.48:3001/api/products
