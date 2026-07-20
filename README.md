@@ -159,7 +159,8 @@ docker compose up --build
 Once the containers are running, the application will be available at:
 
 - **Frontend:** http://localhost:8080
-- **Backend API:** http://localhost:3001
+- **Orders API:** http://localhost:3001/api/orders
+- **Products API:** http://localhost:3001/api/products
 - **MySQL:** localhost:3311
 
 To run the containers in the background:
