@@ -45,7 +45,7 @@ services:
       DB_USER: root
       DB_PASSWORD: root
 
-      SERVER_URL: http://localhost:3001
+      SERVER_URL: ${SERVER_URL:-http://localhost:3001}
 
     ports:
       - '3001:3001'
