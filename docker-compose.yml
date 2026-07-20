@@ -1,0 +1,75 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: inventory-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_DATABASE: inventory_app
+      MYSQL_ROOT_PASSWORD: root
+
+    ports:
+      - '3311:3306'
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seeds.sql:/docker-entrypoint-initdb.d/02-seeds.sql:ro
+
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+
+    container_name: inventory-server
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: inventory_app
+      DB_USER: root
+      DB_PASSWORD: root
+
+      SERVER_URL: http://localhost:3001
+
+    ports:
+      - '3001:3001'
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3001/api
+        VITE_SOCKET_URL: http://localhost:3001
+
+    container_name: inventory-client
+    restart: unless-stopped
+
+    ports:
+      - '8080:80'
+
+    depends_on:
+      - server
+
+volumes:
+  mysql_data:
