@@ -89,11 +89,12 @@ inventory-management-app/
 ├── client/                     # React frontend
 ├── server/                     # Express.js backend API
 ├── database/
-│   ├── schema.sql
-│   ├── seeds.sql
-│   ├── inventory_app.mwb
-│   ├── inventory_app.png
-│   └── requirements.md
+│   ├── schema.sql              # Database schema
+│   ├── seeds.sql               # Initial database data
+│   ├── inventory_app.mwb       # MySQL Workbench model
+│   ├── inventory_app.png       # Database diagram
+│   └── requirements.md         # Original project requirements
+├── screenshots/                # Application screenshots
 ├── .env.example                # Docker Compose environment example
 ├── docker-compose.yml          # Docker services configuration
 └── README.md
@@ -109,28 +110,47 @@ The `database` directory also includes the original project requirements (`requi
 
 ### Prerequisites
 
-Before running the project, make sure you have installed:
+Before running the project, make sure you have installed the required software.
 
+For Docker:
+
+- Git
 - Docker
 - Docker Compose
-- Git
 
-### Clone the repository
+For local development without Docker:
+
+- Git
+- Node.js
+- npm
+- MySQL 8
+
+### Clone the Repository
 
 ```bash
 git clone https://github.com/vitaliygalata1986/inventory-management-app.git
 cd inventory-management-app
 ```
 
-### Run the application
+## Run with Docker
 
-Create the Docker environment file:
+Create the root Docker environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Then build and start the containers:
+The root `.env` file should contain:
+
+```env
+MYSQL_ROOT_PASSWORD=root
+
+SERVER_URL=http://localhost:3001
+VITE_API_URL=http://localhost:3001/api
+VITE_SOCKET_URL=http://localhost:3001
+```
+
+Build and start all containers:
 
 ```bash
 docker compose up --build
@@ -142,49 +162,162 @@ Once the containers are running, the application will be available at:
 - **Backend API:** http://localhost:3001
 - **MySQL:** localhost:3311
 
-### Environment Variables
-
-The project uses separate environment files for Docker and local development.
-
-#### Docker
-
-For Docker Compose, create a root `.env` file next to `docker-compose.yml` based on the root `.env.example` file:
+To run the containers in the background:
 
 ```bash
-cp .env.example .env
+docker compose up --build -d
 ```
 
-Example root `.env` file:
+To stop the application:
+
+```bash
+docker compose down
+```
+
+## Run Locally Without Docker
+
+Before starting the application locally, make sure MySQL is running.
+
+### 1. Initialize the Database
+
+Create and initialize the database using:
+
+- `database/schema.sql`
+- `database/seeds.sql`
+
+You can execute these files using MySQL Workbench, phpMyAdmin, or the MySQL command-line client.
+
+Using the MySQL command line:
+
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p inventory_app < database/seeds.sql
+```
+
+### 2. Configure the Frontend
+
+Create the frontend environment file:
+
+```bash
+cp client/.env.example client/.env
+```
+
+The `client/.env` file should contain:
 
 ```env
-MYSQL_ROOT_PASSWORD=root
-
-SERVER_URL=http://localhost:3001
 VITE_API_URL=http://localhost:3001/api
 VITE_SOCKET_URL=http://localhost:3001
 ```
 
-The root `.env` file is used by Docker Compose to configure the MySQL, backend, and frontend services.
+Install the frontend dependencies:
 
-The `.env` file should not be committed to Git because it may contain sensitive environment-specific values. Only `.env.example` should be committed.
+```bash
+cd client
+npm install
+```
 
-#### Local Development
+Start the Vite development server:
 
-When running the application outside Docker, use the environment files inside the corresponding directories:
+```bash
+npm run dev
+```
 
-- `client/.env`
-- `server/.env`
+The frontend will be available at:
+
+- **Frontend:** http://localhost:5173
+
+### 3. Configure the Backend
+
+Open a second terminal and return to the project root.
+
+Create the backend environment file:
+
+```bash
+cp server/.env.example server/.env
+```
+
+The `server/.env` file should contain:
+
+```env
+PORT=3001
+SERVER_URL=http://localhost:3001
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=inventory_app
+DB_USER=root
+DB_PASSWORD=root
+```
+
+Update `DB_PASSWORD` if your local MySQL root password is different.
+
+Install the backend dependencies:
+
+```bash
+cd server
+npm install
+```
+
+Start the backend development server:
+
+```bash
+npm run dev
+```
+
+The backend API will be available at:
+
+- **Backend API:** http://localhost:3001
+
+The frontend and backend must run at the same time in separate terminals.
+
+## Environment Variables
+
+The project uses separate environment files for Docker and local development.
+
+### Docker Environment
+
+The root `.env` file is used only by Docker Compose:
+
+```text
+inventory-management-app/.env
+```
+
+Create it from:
+
+```text
+inventory-management-app/.env.example
+```
+
+The root `.env` configures:
+
+- MySQL root password
+- Backend public URL
+- Frontend API URL
+- Socket.IO server URL
+
+### Local Development Environment
+
+When running the application without Docker, use:
+
+```text
+client/.env
+server/.env
+```
 
 Create them from:
 
-- `client/.env.example`
-- `server/.env.example`
+```text
+client/.env.example
+server/.env.example
+```
 
 The root `.env` file is not used when running the client or server directly with npm.
 
-### Reset Database
+Environment files containing passwords or deployment-specific values should not be committed to Git. Only the `.env.example` files should be committed.
 
-To restore the initial database state:
+## Reset the Docker Database
+
+To remove the existing MySQL volume and restore the initial database state:
 
 ```bash
 docker compose down -v
