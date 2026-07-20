@@ -27,7 +27,7 @@ It also features real-time active browser session tracking using Socket.IO and i
 - Delete orders with confirmation dialog
 - Delete products with confirmation dialog
 - Full-stack client-server architecture
-- Docker Compose support
+- Dockerized deployment with Docker Compose
 
 ## Technology Stack
 
@@ -80,7 +80,7 @@ It also features real-time active browser session tracking using Socket.IO and i
 - ES6+ JavaScript features
 - CSS animations using Animate.css
 - Responsive UI built with Bootstrap 5
-- Dockerized development environment
+- Environment-based configuration for Docker and local development
 
 ## Project Structure
 
@@ -89,11 +89,12 @@ inventory-management-app/
 ├── client/                     # React frontend
 ├── server/                     # Express.js backend API
 ├── database/
-│   ├── schema.sql              # Database schema
-│   ├── seeds.sql               # Initial seed data
-│   ├── inventory_app.mwb       # MySQL Workbench data model
-│   ├── inventory_app.png       # Entity-relationship diagram
-│   └── requirements.md         # Project requirements and business rules
+│   ├── schema.sql
+│   ├── seeds.sql
+│   ├── inventory_app.mwb
+│   ├── inventory_app.png
+│   └── requirements.md
+├── .env.example                # Docker Compose environment example
 ├── docker-compose.yml          # Docker services configuration
 └── README.md
 ```
@@ -123,6 +124,14 @@ cd inventory-management-app
 
 ### Run the application
 
+Create the Docker environment file:
+
+```bash
+cp .env.example .env
+```
+
+Then build and start the containers:
+
 ```bash
 docker compose up --build
 ```
@@ -135,14 +144,43 @@ Once the containers are running, the application will be available at:
 
 ### Environment Variables
 
-The project includes `.env.example` files for both the frontend and backend.
+The project uses separate environment files for Docker and local development.
 
-To run the application outside Docker, create the following files based on the provided examples:
+#### Docker
+
+For Docker Compose, create a root `.env` file next to `docker-compose.yml` based on the root `.env.example` file:
+
+```bash
+cp .env.example .env
+```
+
+Example root `.env` file:
+
+```env
+MYSQL_ROOT_PASSWORD=root
+
+SERVER_URL=http://localhost:3001
+VITE_API_URL=http://localhost:3001/api
+VITE_SOCKET_URL=http://localhost:3001
+```
+
+The root `.env` file is used by Docker Compose to configure the MySQL, backend, and frontend services.
+
+The `.env` file should not be committed to Git because it may contain sensitive environment-specific values. Only `.env.example` should be committed.
+
+#### Local Development
+
+When running the application outside Docker, use the environment files inside the corresponding directories:
 
 - `client/.env`
 - `server/.env`
 
-using the corresponding `.env.example` files.
+Create them from:
+
+- `client/.env.example`
+- `server/.env.example`
+
+The root `.env` file is not used when running the client or server directly with npm.
 
 ### Reset Database
 
@@ -154,6 +192,8 @@ docker compose up --build
 ```
 
 This removes the MySQL volume, recreates the database, and automatically executes `schema.sql` and `seeds.sql`.
+
+> **Warning:** This command permanently deletes all data stored in the MySQL Docker volume.
 
 ## Application Routes
 
