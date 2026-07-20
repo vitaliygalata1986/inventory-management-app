@@ -6,7 +6,7 @@ services:
 
     environment:
       MYSQL_DATABASE: inventory_app
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
     ports:
       - '3311:3306'
@@ -43,7 +43,7 @@ services:
       DB_PORT: 3306
       DB_NAME: inventory_app
       DB_USER: root
-      DB_PASSWORD: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
       SERVER_URL: ${SERVER_URL:-http://localhost:3001}
 
