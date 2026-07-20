@@ -267,7 +267,8 @@ npm run dev
 
 The backend API will be available at:
 
-- **Backend API:** http://localhost:3001
+- **Orders API:** http://localhost:3001/api/orders
+- **Products API:** http://localhost:3001/api/products
 
 The frontend and backend must run at the same time in separate terminals.
 
