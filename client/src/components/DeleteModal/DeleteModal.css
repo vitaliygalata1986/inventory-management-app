@@ -79,6 +79,11 @@
   gap: 18px;
   min-height: 64px;
   padding: 10px 42px;
+  border-bottom: 1px solid rgba(42, 63, 82, 0.12);
+}
+
+.delete-modal__item:last-child {
+  border-bottom: none;
 }
 
 .delete-modal__status-dot {

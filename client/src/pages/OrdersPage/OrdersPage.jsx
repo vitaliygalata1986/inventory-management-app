@@ -9,6 +9,7 @@ import {
   getProductStatusModifier,
 } from '../../utils/productStatus';
 
+import { getOrderById } from '../../features/orders/ordersApi';
 import {
   clearDeleteError,
   clearSelectedOrder,
@@ -23,6 +24,9 @@ import './OrdersPage.css';
 
 const OrdersPage = () => {
   const [orderToDelete, setOrderToDelete] = useState(null);
+  const [deleteOrderDetails, setDeleteOrderDetails] = useState(null);
+  const [deleteOrderDetailsLoading, setDeleteOrderDetailsLoading] =
+    useState(false);
 
   const dispatch = useDispatch();
 
@@ -46,9 +50,20 @@ const OrdersPage = () => {
     dispatch(clearSelectedOrder());
   };
 
-  const handleOpenDeleteModal = (order) => {
+  const handleOpenDeleteModal = async (order) => {
     dispatch(clearDeleteError());
     setOrderToDelete(order);
+    setDeleteOrderDetails(null);
+    setDeleteOrderDetailsLoading(true);
+
+    try {
+      const orderDetails = await getOrderById(order.id);
+      setDeleteOrderDetails(orderDetails);
+    } catch (fetchError) {
+      setDeleteOrderDetails(null);
+    } finally {
+      setDeleteOrderDetailsLoading(false);
+    }
   };
 
   const handleCloseDeleteModal = () => {
@@ -232,43 +247,55 @@ const OrdersPage = () => {
           onClose={handleCloseDeleteModal}
           onConfirm={handleConfirmDelete}
         >
-          {orderToDelete.previewProduct ? (
-            <div className="delete-modal__item">
-              <span
-                className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
-                  orderToDelete.previewProduct.status?.name,
-                )}`}
-                aria-hidden="true"
-              />
-
-              {orderToDelete.previewProduct.photoUrl ? (
-                <img
-                  className="delete-modal__image"
-                  src={orderToDelete.previewProduct.photoUrl}
-                  alt={orderToDelete.previewProduct.title}
+          {deleteOrderDetailsLoading ? (
+            <div className="delete-modal__empty">
+              <div className="delete-modal__empty-title">
+                Загрузка продуктов...
+              </div>
+            </div>
+          ) : deleteOrderDetails?.products?.length > 0 ? (
+            deleteOrderDetails.products.map((product) => (
+              <div className="delete-modal__item" key={product.id}>
+                <span
+                  className={`delete-modal__status-dot delete-modal__status-dot--${getProductStatusModifier(
+                    product.status?.name,
+                  )}`}
+                  aria-hidden="true"
                 />
-              ) : (
-                <div className="delete-modal__image" aria-hidden="true" />
-              )}
 
-              <div className="delete-modal__info">
-                <div className="delete-modal__item-title">
-                  {orderToDelete.previewProduct.title}
+                {product.photoUrl ? (
+                  <img
+                    className="delete-modal__image"
+                    src={product.photoUrl}
+                    alt={product.title}
+                  />
+                ) : (
+                  <div className="delete-modal__image" aria-hidden="true" />
+                )}
+
+                <div className="delete-modal__info">
+                  <div className="delete-modal__item-title">
+                    {product.title}
+                  </div>
+
+                  <div className="delete-modal__item-meta">
+                    {product.serialNumber}
+                  </div>
                 </div>
 
-                <div className="delete-modal__item-meta">
-                  {orderToDelete.previewProduct.serialNumber}
+                <div
+                  className={`delete-modal__item-status delete-modal__item-status--${getProductStatusModifier(
+                    product.status?.name,
+                  )}`}
+                >
+                  {getProductStatusLabel(product.status?.name)}
                 </div>
               </div>
-
-              <div
-                className={`delete-modal__item-status delete-modal__item-status--${getProductStatusModifier(
-                  orderToDelete.previewProduct.status?.name,
-                )}`}
-              >
-                {getProductStatusLabel(
-                  orderToDelete.previewProduct.status?.name,
-                )}
+            ))
+          ) : orderToDelete.productCount > 0 ? (
+            <div className="delete-modal__empty">
+              <div className="delete-modal__empty-title">
+                Не удалось загрузить детали прихода
               </div>
             </div>
           ) : (
